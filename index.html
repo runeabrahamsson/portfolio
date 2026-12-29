@@ -3,107 +3,920 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GitHub Pages Test</title>
+  <meta name="theme-color" content="#f4f1e9" />
+  <meta name="description" content="Selected product design work by Uliana Sydor, 2024–2026." />
+  <title>Uliana Sydor — Selected work</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --ok: #3fb950;
+      color-scheme: light;
+      --paper: #f4f1e9;
+      --ink: #20231f;
+      --muted: #777a70;
+      --line: #d8d5cc;
+      --accent: #d84c32;
+      --panel: #e9e6de;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
-      background: var(--bg);
-      color: var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
 
-    main {
-      width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-    }
+    a { color: inherit; }
 
-    .status {
-      display: inline-flex;
+    button { font: inherit; }
+
+    .topbar {
+      min-height: 76px;
+      padding: 0 6vw;
+      display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      color: var(--ok);
-      margin-bottom: 1rem;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
+    .wordmark {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .topbar nav { display: flex; gap: 2rem; }
+    .topbar nav a { text-decoration: none; }
+    .topbar nav a:hover, .wordmark:hover { color: var(--accent); }
+
+    main { padding: 0 6vw; }
+
+    .intro {
+      min-height: 255px;
+      padding: 4.4rem 0 3.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow, .section-label {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
     }
 
     h1 {
-      margin: 0 0 0.5rem;
-      font-size: 1.5rem;
+      max-width: 760px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 6.7rem);
+      font-weight: 400;
+      letter-spacing: -0.065em;
+      line-height: 0.95;
     }
 
-    p {
-      margin: 0 0 1.25rem;
+    .intro-note {
+      max-width: 205px;
+      margin: 0 0 0.3rem;
       color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .work {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.78fr) minmax(0, 2fr);
+      gap: clamp(2rem, 5vw, 5.5rem);
+      padding: 3.6rem 0 5.5rem;
+    }
+
+    .project-index { align-self: start; }
+
+    .project-index h2, .about h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+    }
+
+    .index-note {
+      margin: 0.65rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.86rem;
       line-height: 1.5;
     }
 
-    .meta {
-      display: grid;
-      gap: 0.5rem;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.85rem;
-      margin-bottom: 1.25rem;
+    .project-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
     }
 
-    button {
-      background: var(--accent);
-      color: #0d1117;
-      border: none;
-      border-radius: 8px;
-      padding: 0.55rem 1rem;
-      font-weight: 600;
+    .project-button {
+      width: 100%;
+      min-height: 76px;
+      padding: 1rem 0.15rem;
+      display: grid;
+      grid-template-columns: 2rem 1fr auto;
+      align-items: center;
+      gap: 0.8rem;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
       cursor: pointer;
     }
 
-    button:hover { opacity: 0.9; }
+    .project-button:hover .project-name,
+    .project-button[aria-pressed="true"] .project-name { color: var(--accent); }
+
+    .project-button[aria-pressed="true"] .project-name { font-weight: 700; }
+
+    .project-number, .project-year {
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-name { font-size: 0.98rem; transition: color 160ms ease; }
+
+    .viewer { min-width: 0; }
+
+    .viewer-heading {
+      min-height: 67px;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .viewer-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .story-count {
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-story[hidden] { display: none; }
+
+    .project-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 3rem);
+      padding-bottom: 3.4rem;
+    }
+
+    .project-hero h3 {
+      margin: 0 0 1rem;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 4.1rem);
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      line-height: 0.98;
+    }
+
+    .project-deck {
+      margin: 0;
+      color: #55584f;
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+      line-height: 1.45;
+    }
+
+    .project-award {
+      display: inline-block;
+      margin: 1.5rem 0 0;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .project-hero figure, .story-section figure, .image-grid figure {
+      margin: 0;
+    }
+
+    .project-hero img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--panel);
+      object-fit: contain;
+    }
+
+    .story-section {
+      display: grid;
+      grid-template-columns: minmax(135px, 0.55fr) minmax(0, 1.45fr);
+      gap: clamp(1.5rem, 3vw, 3rem);
+      padding: 2rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .story-section > .section-label { margin-top: 0.3rem; }
+
+    .story-copy h4 {
+      margin: 0 0 0.8rem;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    .story-copy p {
+      margin: 0 0 1rem;
+      color: #55584f;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .story-copy p:last-child { margin-bottom: 0; }
+
+    .story-section figure, .image-grid figure {
+      margin-top: 1.3rem;
+    }
+
+    .story-section img, .image-grid img {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      aspect-ratio: 4 / 3;
+      background: var(--panel);
+      object-fit: contain;
+    }
+
+    figcaption {
+      padding-top: 0.55rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.4;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.3rem;
+    }
+
+    .image-grid figure { margin: 0; }
+
+    .image-grid img { aspect-ratio: 1 / 1; }
+
+    .image-grid.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .image-grid.is-three img { aspect-ratio: 3 / 4; }
+
+    .project-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      padding: 1rem 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-facts li { display: grid; gap: 0.25rem; }
+    .project-facts strong { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; }
+    .project-facts span { color: var(--muted); font-size: 0.68rem; }
+
+    .viewer-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1rem;
+    }
+
+    .step-button {
+      padding: 0.55rem 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .step-button:hover:not(:disabled) { color: var(--accent); }
+    .step-button:disabled { color: #aaa99f; cursor: default; }
+
+    .progress {
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .about {
+      padding: 3.5rem clamp(1.5rem, 3.5vw, 3rem);
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+      align-items: center;
+      gap: clamp(2rem, 4vw, 4rem);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .about .section-label { color: #ef846a; }
+    .about h2 { font-size: clamp(2.4rem, 5vw, 4.8rem); }
+
+    .about-details {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(140px, 0.62fr);
+      align-items: center;
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+    }
+
+    .about-copy {
+      max-width: 560px;
+    }
+
+    .about-copy p {
+      max-width: 560px;
+      margin: 0;
+      color: #c5c6bd;
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      line-height: 1.7;
+    }
+
+    .about-role {
+      margin: 1rem 0 0;
+      color: #c5c6bd;
+      font-size: 0.82rem;
+    }
+
+    .contact-list {
+      display: grid;
+      justify-items: start;
+      gap: 0.65rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.82rem;
+    }
+
+    .contact-list a { text-decoration-color: #74776d; text-underline-offset: 4px; }
+    .contact-list a:hover { color: #ef846a; }
+
+    .about-portrait {
+      display: block;
+      width: 100%;
+      height: clamp(180px, 22vw, 250px);
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    footer {
+      min-height: 65px;
+      padding: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--ink);
+      border-top: 1px solid #444740;
+      color: #a9aaa1;
+      font-size: 0.72rem;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 760px) {
+      .topbar { min-height: 64px; padding: 0 5vw; }
+      main { padding: 0 5vw; }
+      .intro {
+        min-height: 0;
+        padding: 3.5rem 0 2.5rem;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      .intro-note { max-width: 340px; }
+      .work { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.8rem 0 4rem; }
+      .index-note { margin-bottom: 1.25rem; }
+      .project-button { min-height: 65px; }
+      .project-hero { grid-template-columns: 1fr; }
+      .story-section { grid-template-columns: 1fr; gap: 0.75rem; }
+      .story-section > .section-label { margin-bottom: 0; }
+      .about {
+        padding: 2.75rem 1.5rem;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .about-details { grid-template-columns: 1fr; gap: 1.5rem; }
+      .about-portrait { width: min(100%, 260px); height: 260px; }
+      footer { padding: 1rem 0; }
+    }
+
+    @media (max-width: 420px) {
+      .topbar { font-size: 0.68rem; }
+      .topbar nav { gap: 1rem; }
+      .viewer-heading { min-height: 0; margin-bottom: 1rem; align-items: center; }
+      .project-hero { padding-bottom: 2rem; }
+      .image-grid { gap: 0.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="status"><span class="dot"></span> GitHub Pages is live</div>
-    <h1>Deployment Test Successful</h1>
-    <p>If you can see this page over HTTPS, your repository and Pages configuration are working.</p>
+  <header class="topbar">
+    <a class="wordmark" href="#top">Uliana Sydor</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Selected work</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
 
-    <div class="meta">
-      <div>Host: <span id="host">-</span></div>
-      <div>Path: <span id="path">-</span></div>
-      <div>Loaded: <span id="time">-</span></div>
-      <div>JS check: <span id="clicks">0 clicks</span></div>
-    </div>
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Selected work / 2024—2026</p>
+        <h1 id="page-title">A portfolio,<br />in four projects.</h1>
+      </div>
+      <p class="intro-note">Four product-design stories, from first idea to finished form. Choose a project to explore.</p>
+    </section>
 
-    <button id="btn" type="button">Test JavaScript</button>
+    <section class="work" id="work" aria-label="Selected projects">
+      <div class="project-index">
+        <p class="section-label">Index / 01—04</p>
+        <h2>Selected work</h2>
+        <p class="index-note">Choose a project to read its story and explore the original imagery.</p>
+        <ol class="project-list" aria-label="Projects">
+          <li>
+            <button class="project-button" type="button" data-project="0" aria-pressed="true">
+              <span class="project-number">01</span><span class="project-name">Budyak</span><span class="project-year">2026</span>
+            </button>
+          </li>
+          <li>
+            <button class="project-button" type="button" data-project="1" aria-pressed="false">
+              <span class="project-number">02</span><span class="project-name">Parostok</span><span class="project-year">2025</span>
+            </button>
+          </li>
+          <li>
+            <button class="project-button" type="button" data-project="2" aria-pressed="false">
+              <span class="project-number">03</span><span class="project-name">Varius</span><span class="project-year">2025</span>
+            </button>
+          </li>
+          <li>
+            <button class="project-button" type="button" data-project="3" aria-pressed="false">
+              <span class="project-number">04</span><span class="project-name">Wooden Bud</span><span class="project-year">2025</span>
+            </button>
+          </li>
+        </ol>
+      </div>
+
+      <section class="viewer" aria-labelledby="viewer-title">
+        <div class="viewer-heading">
+          <h2 id="viewer-title" aria-live="polite" aria-atomic="true">Budyak</h2>
+          <span class="story-count" id="project-progress">01 / 04</span>
+        </div>
+        <div id="project-content">
+          <article class="project-story" data-story="0">
+            <header class="project-hero">
+              <div>
+                <p class="eyebrow">Independent concept · Lviv · 2026</p>
+                <h3>An armchair shaped by the thistle.</h3>
+                <p class="project-deck">A sharp, familiar plant becomes a soft, tactile seat: a meeting of the Ukrainian landscape, the traditional gunia and contemporary furniture.</p>
+              </div>
+              <figure>
+                <img src="portfolio/images/budyak-armchair.webp" alt="Budyak armchair with a soft wool cushion and a sculptural metal base" fetchpriority="high" />
+              </figure>
+            </header>
+
+            <section class="story-section">
+              <p class="section-label">01 / Starting point</p>
+              <div class="story-copy">
+                <h4>A familiar form, seen differently</h4>
+                <p>BUDYAK takes its name from the Ukrainian word for thistle. The plant is part of the landscape I grew up with; its pointed, irregular silhouette became the starting point for an armchair.</p>
+                <p>The project brings a natural image together with a cultural one: the thistle and the gunia, a traditional Ukrainian woollen outer garment.</p>
+                <figure>
+                  <img src="portfolio/images/budyak-gunia.webp" alt="Figures wearing traditional long-pile wool gunia garments" loading="lazy" />
+                  <figcaption>The gunia brings a tactile, familiar material into the project.</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">02 / Form research</p>
+              <div class="story-copy">
+                <h4>From plant to structure</h4>
+                <p>I looked at the thistle’s pointed elements, uneven outline, direction of growth and the way its parts relate to one another. Those observations gradually became the chair’s organic geometry and structural silhouette.</p>
+                <figure>
+                  <img src="portfolio/images/budyak-sketches.webp" alt="Hand-drawn studies translating the shapes of thistles into chair forms" loading="lazy" />
+                  <figcaption>Early sketches explore the thistle’s silhouette and construction.</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">03 / Materials</p>
+              <div class="story-copy">
+                <h4>Soft wool against cold metal</h4>
+                <p>The chair pairs a rigid metal structure with the long-pile wool of the gunia. The metal gives the object its sharp, pointed character; the generous textile surface invites touch and makes the seat feel soft and welcoming.</p>
+                <p>The cushion is removable with a zip, so it can be cleaned, replaced or renewed in another colour without replacing the chair itself.</p>
+                <div class="image-grid">
+                  <figure>
+                    <img src="portfolio/images/budyak-gunia-portrait.webp" alt="Traditional long-pile gunia wool garment" loading="lazy" />
+                    <figcaption>Long-pile wool inspired by the gunia.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/budyak-cushion-detail.webp" alt="Close detail of the removable wool cushion and its zip" loading="lazy" />
+                    <figcaption>A removable, replaceable cushion cover.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">04 / Making</p>
+              <div class="story-copy">
+                <h4>Three parts, made to work together</h4>
+                <p>A supporting metal base carries the seat shell, while a separate textile cushion provides comfort. The sheet metal is laser-cut, rolled into shape, then welded and finished; the cushion is made with a removable cover.</p>
+                <ul class="project-facts" aria-label="Selected dimensions">
+                  <li><strong>600 mm</strong><span>Overall width</span></li>
+                  <li><strong>845 mm</strong><span>Overall height</span></li>
+                  <li><strong>430 mm</strong><span>Seat height</span></li>
+                </ul>
+                <figure>
+                  <img src="portfolio/images/budyak-interior.webp" alt="Budyak armchair shown in a calm bedroom interior" loading="lazy" />
+                  <figcaption>BUDYAK, imagined in an interior.</figcaption>
+                </figure>
+              </div>
+            </section>
+          </article>
+
+          <article class="project-story" data-story="1" hidden>
+            <header class="project-hero">
+              <div>
+                <p class="eyebrow">Diploma project · Lviv · 2025</p>
+                <h3>A small pause in a crowded city.</h3>
+                <p class="project-deck">PAROSTOK is a modular street-furniture system for quick rests in narrow, busy urban spaces. Its name means “sprout” in Ukrainian.</p>
+                <p class="project-award">3rd place · YELLOW Award 2025</p>
+              </div>
+              <figure>
+                <img src="portfolio/images/parostok-street-seat.webp" alt="Red PAROSTOK street-rest element, formed from bent metal tubing" loading="lazy" />
+              </figure>
+            </header>
+
+            <section class="story-section">
+              <p class="section-label">01 / The need</p>
+              <div class="story-copy">
+                <h4>Room to rest, without room for a bench</h4>
+                <p>Narrow pavements, transit stops and busy squares leave little space for conventional seating. Yet many people need a moment to sit or lean: older people, parents with children and people recovering from injuries among them.</p>
+                <p>PAROSTOK makes room for a quick pause with compact forms that can be placed where a full bench would be impractical.</p>
+                <figure>
+                  <img src="portfolio/images/parostok-city.webp" alt="A narrow pedestrian street in Lviv, illustrating the project's urban setting" loading="lazy" />
+                  <figcaption>Designed for dense, narrow pedestrian environments.</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">02 / One system</p>
+              <div class="story-copy">
+                <h4>Sprout-like curves, many ways to pause</h4>
+                <p>Straight metal tubes and standard elbows join into smooth, shoot-like curves. Individual elements can become a leaning rail, a single seat, a bench, a bicycle rack, a planter stand or a bollard.</p>
+                <p>The range is designed to feel like one family of objects while adapting to the needs of each public space.</p>
+                <div class="image-grid">
+                  <figure>
+                    <img src="portfolio/images/parostok-sprout.webp" alt="A young green sprout growing from the soil" loading="lazy" />
+                    <figcaption>The young sprout that inspired the system.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/parostok-cyclist-rest.webp" alt="A person using the curved PAROSTOK rail for support" loading="lazy" />
+                    <figcaption>A rail for a short, supported rest.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">03 / Inclusive by design</p>
+              <div class="story-copy">
+                <h4>Different bodies, different kinds of rest</h4>
+                <p>The system is adapted to people with different physical abilities without singling anyone out. Carefully considered heights, shapes, saturated colours and tactile surfaces make each element easier to notice and use.</p>
+                <p>A higher seat supports a half-standing rest; lower elements allow sitting, leaning or parking a bicycle. Each suggests a use without prescribing just one.</p>
+                <figure>
+                  <img src="portfolio/images/parostok-stool-in-use.webp" alt="A person leaning against a high PAROSTOK seat" loading="lazy" />
+                  <figcaption>A higher seat offers a supported, half-standing pause.</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">04 / Prototype & outcome</p>
+              <div class="story-copy">
+                <h4>Tested with people, built for public space</h4>
+                <p>I first tested scale and height with a mock-up made from sewer pipes, then built a metal prototype with my diploma supervisor. Classmates immediately found different ways to sit, lean and recline on it — exactly the open-ended use the design was meant to invite.</p>
+                <p>After presenting the painted prototype in a garden and listening to visitors, I increased the tube diameter from DN40 to DN50. The final system uses welded, powder-coated steel: durable, low-maintenance and compact to transport.</p>
+                <div class="image-grid">
+                  <figure>
+                    <img src="portfolio/images/parostok-garden-test.webp" alt="People trying the painted PAROSTOK prototype in a garden" loading="lazy" />
+                    <figcaption>Testing and feedback in a garden presentation.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/parostok-installed.webp" alt="PAROSTOK street furniture elements installed beside a building" loading="lazy" />
+                    <figcaption>The system in an architectural setting.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <article class="project-story" data-story="2" hidden>
+            <header class="project-hero">
+              <div>
+                <p class="eyebrow">Prototype · Lviv · 2025</p>
+                <h3>A backpack that gives your back a break.</h3>
+                <p class="project-deck">VARIUS is a convertible backpack with a rigid half-tube at its core. On public transport, it can support the lower back; unzipped, it unfolds into a roomy shoulder bag.</p>
+              </div>
+              <figure>
+                <img src="portfolio/images/varius-backpack.webp" alt="The yellow VARIUS backpack worn over one shoulder" loading="lazy" />
+              </figure>
+            </header>
+
+            <section class="story-section">
+              <p class="section-label">01 / Everyday problem</p>
+              <div class="story-copy">
+                <h4>A more comfortable way to carry</h4>
+                <p>On public transport, a backpack often ends up on your lap or behind your back while you sit hunched forward. VARIUS explores a different role for the bag: resting behind the seated person, its rigid half-tube offers support at the lower back.</p>
+                <p>When folded, the pack forms a compact, droplet-like shape rather than a conventional rectangular backpack.</p>
+                <figure>
+                  <img src="portfolio/images/varius-lumbar-support.webp" alt="The VARIUS bag positioned behind a seated passenger as lumbar support" loading="lazy" />
+                  <figcaption>The half-tube supports the lower back while seated.</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">02 / Two forms</p>
+              <div class="story-copy">
+                <h4>One zip, several ways to carry</h4>
+                <p>Unzip the bag and it opens into a larger shoulder bag. Interchangeable straps attach with carabiners, letting it be worn on the back, over one shoulder or carried in the hand.</p>
+                <p>The expanded shape can hold rolled items such as a sheet of paper, a jacket or other clothing.</p>
+                <div class="image-grid is-three">
+                  <figure>
+                    <img src="portfolio/images/varius-backpack.webp" alt="VARIUS worn as a backpack" loading="lazy" />
+                    <figcaption>Backpack</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/varius-form-exploration.webp" alt="Early explored forms and carrying positions for VARIUS" loading="lazy" />
+                    <figcaption>Form exploration</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/varius-back-view.webp" alt="Rear view showing the VARIUS bag worn on the back" loading="lazy" />
+                    <figcaption>Worn on the back</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">03 / Finding the form</p>
+              <div class="story-copy">
+                <h4>Sketch, mock up, try it on</h4>
+                <p>I explored a range of carrying forms, from a classic backpack to a chest bag and a tube worn at the waist. Sketching over photographs helped me judge scale and fit on the body early in the process.</p>
+                <p>Before sewing the prototype, I made a paper-and-masking-tape mock-up on a mannequin to test its proportions, curves and strap attachments.</p>
+                <div class="image-grid">
+                  <figure>
+                    <img src="portfolio/images/varius-carry-options.webp" alt="Illustrated studies of different VARIUS carrying positions" loading="lazy" />
+                    <figcaption>Exploring different ways to carry the bag.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/varius-paper-prototype.webp" alt="Paper mock-ups of VARIUS tested on a mannequin" loading="lazy" />
+                    <figcaption>Paper prototype used to test fit and proportions.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">04 / Materials</p>
+              <div class="story-copy">
+                <h4>A hands-on working prototype</h4>
+                <p>I sewed the backpack from 3D spacer mesh, a dense but breathable fabric that holds its shape and sits softly against the back. In this prototype, a halved sewer pipe inside the bag provides the rigid support.</p>
+                <p>Using an accessible material made it possible to test how the support feels while seated. Metal carabiners and a zip complete the prototype.</p>
+                <figure>
+                  <img src="portfolio/images/varius-making.webp" alt="Hands measuring and assembling the VARIUS bag prototype" loading="lazy" />
+                  <figcaption>Making and testing the first functional version.</figcaption>
+                </figure>
+              </div>
+            </section>
+          </article>
+
+          <article class="project-story" data-story="3" hidden>
+            <header class="project-hero">
+              <div>
+                <p class="eyebrow">Prototype · Lviv · 2024–2025</p>
+                <h3>A floor lamp that opens like a flower.</h3>
+                <p class="project-deck">WOODEN BUD is a bud-shaped floor lamp with adjustable petals. Open or close them to shift the light from soft and diffused to more directional.</p>
+                <p class="project-award">Top 5 · ART SPACE Interior Awards 2025</p>
+              </div>
+              <figure>
+                <img src="portfolio/images/wooden-bud-lamp.webp" alt="WOODEN BUD floor lamp with layered, adjustable petals" loading="lazy" />
+              </figure>
+            </header>
+
+            <section class="story-section">
+              <p class="section-label">01 / Adjustable light</p>
+              <div class="story-copy">
+                <h4>Shape the petals, shape the light</h4>
+                <p>Each petal holds its own position, giving the lamp a range of silhouettes and changing how the light falls in a room. I tested several construction ideas before arriving at a mechanism that lets the petals open and close by hand.</p>
+                <div class="image-grid is-three">
+                  <figure>
+                    <img src="portfolio/images/wooden-bud-petals-closed.webp" alt="WOODEN BUD with its petals mostly closed" loading="lazy" />
+                    <figcaption>Closed</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/wooden-bud-petals-half-open.webp" alt="WOODEN BUD with its petals partly open" loading="lazy" />
+                    <figcaption>Partly open</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/wooden-bud-petals-open.webp" alt="WOODEN BUD with its petals fully open" loading="lazy" />
+                    <figcaption>Open</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">02 / Mechanism</p>
+              <div class="story-copy">
+                <h4>Many tests, one simple movement</h4>
+                <p>Developing a mechanism that would hold each petal in position took several construction tests. The final movement lets the lamp keep a chosen shape instead of springing back to one fixed form.</p>
+                <div class="image-grid">
+                  <figure>
+                    <img src="portfolio/images/wooden-bud-mechanism.webp" alt="A prototype test of the Wooden Bud petal mechanism" loading="lazy" />
+                    <figcaption>Testing the petal mechanism.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/wooden-bud-making.webp" alt="Workshop process for building the Wooden Bud lamp" loading="lazy" />
+                    <figcaption>Building and refining the prototype.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">03 / Material & making</p>
+              <div class="story-copy">
+                <h4>From sheet material to a soft glow</h4>
+                <p>The lamp combines plywood, solid wood, metal and Tyvek. After testing different papers, I chose Tyvek for the petals because it diffused the light most softly.</p>
+                <p>I cut the parts with a CNC router and a laser cutter, then assembled and wired the lamp myself. The design was refined during the Ostriv Platform residency in Kyiv with industry mentors.</p>
+                <figure>
+                  <img src="portfolio/images/wooden-bud-cutting.webp" alt="Plywood parts being cut and shaped during lamp production" loading="lazy" />
+                  <figcaption>Parts prepared with CNC routing and laser cutting.</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="story-section">
+              <p class="section-label">04 / Recognition</p>
+              <div class="story-copy">
+                <h4>Shown in context</h4>
+                <p>WOODEN BUD was exhibited at Lviv Design Day in 2024 and DVRZ Design Days at MLYN gallery in Kyiv in 2025. It was named a Top 5 finalist in the Product Design category of the ART SPACE Interior Awards 2025.</p>
+                <div class="image-grid">
+                  <figure>
+                    <img src="portfolio/images/wooden-bud-interior.webp" alt="WOODEN BUD standing beside a sofa in a contemporary interior" loading="lazy" />
+                    <figcaption>The lamp in a living space.</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="portfolio/images/wooden-bud-interior-detail.webp" alt="The glowing petal lamp seen against interior curtains" loading="lazy" />
+                    <figcaption>Diffused light from the Tyvek petals.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+        <div class="viewer-controls">
+          <button class="step-button" id="previous-project" type="button" disabled>← Previous</button>
+          <span class="progress" aria-hidden="true">Choose a project from the index</span>
+          <button class="step-button" id="next-project" type="button">Next →</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div>
+        <p class="section-label">A little about me</p>
+        <h2 id="about-title">Uliana<br />Sydor.</h2>
+        <p class="about-role">Product designer · Lviv</p>
+      </div>
+      <div class="about-details">
+        <div class="about-copy">
+          <p>I work with form, material and the way people interact with objects.</p>
+          <ul class="contact-list">
+            <li><a href="mailto:sydor.ulya@gmail.com">sydor.ulya@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/sydor.uliana/" target="_blank" rel="noopener noreferrer">Instagram · @sydor.uliana ↗</a></li>
+            <li><a href="tel:+380960985660">+380 96 098 56 60</a></li>
+          </ul>
+        </div>
+        <img class="about-portrait" src="portfolio/images/uliana-sydor.webp" alt="Uliana Sydor seated in a studio interior" loading="lazy" />
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <span>Uliana Sydor · Selected work</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
   <script>
+    const projects = [
+      { name: "Budyak" },
+      { name: "Parostok" },
+      { name: "Varius" },
+      { name: "Wooden Bud" }
+    ];
+    const projectButtons = Array.from(document.querySelectorAll(".project-button"));
+    const projectStories = Array.from(document.querySelectorAll(".project-story"));
+    const viewerTitle = document.getElementById("viewer-title");
+    const projectProgress = document.getElementById("project-progress");
+    const previousButton = document.getElementById("previous-project");
+    const nextButton = document.getElementById("next-project");
+    let activeProject = 0;
+
+    function showProject(index, updateAddress = true) {
+      if (!Number.isInteger(index) || index < 0 || index >= projects.length) return;
+
+      const project = projects[index];
+      activeProject = index;
+      viewerTitle.textContent = project.name;
+      projectProgress.textContent = String(index + 1).padStart(2, "0") + " / " + String(projects.length).padStart(2, "0");
+      previousButton.disabled = index === 0;
+      nextButton.disabled = index === projects.length - 1;
+
+      projectStories.forEach((story, storyIndex) => {
+        story.hidden = storyIndex !== index;
+      });
+
+      projectButtons.forEach((button, buttonIndex) => {
+        button.setAttribute("aria-pressed", String(buttonIndex === index));
+      });
+
+      if (updateAddress) {
+        history.replaceState(null, "", "#project-" + (index + 1));
+      }
+    }
+
+    function navigateProject(index) {
+      showProject(index);
+      document.querySelector(".viewer-heading").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    projectButtons.forEach((button) => {
+      button.addEventListener("click", () => navigateProject(Number(button.dataset.project)));
+    });
+
+    previousButton.addEventListener("click", () => navigateProject(activeProject - 1));
+    nextButton.addEventListener("click", () => navigateProject(activeProject + 1));
+
+    window.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || !(event.target instanceof Element) || event.target.closest("button, a, input, textarea, select")) return;
+      if (event.key === "ArrowLeft" && activeProject > 0) navigateProject(activeProject - 1);
+      if (event.key === "ArrowRight" && activeProject < projects.length - 1) navigateProject(activeProject + 1);
+    });
+
+    const initialProject = Number(location.hash.replace("#project-", "")) - 1;
+    if (Number.isInteger(initialProject) && initialProject >= 0 && initialProject < projects.length) {
+      showProject(initialProject, false);
+    }
+  </script>
+</body>
+</html>
